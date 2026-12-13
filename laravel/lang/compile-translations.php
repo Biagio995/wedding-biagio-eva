@@ -355,6 +355,12 @@ $rows[] = ['Thank you for celebrating with us!', 'Grazie per festeggiare con noi
 $rows[] = ['Scan to share your photos', 'Scansiona per condividere le tue foto', 'Σαρώστε για να μοιραστείτε τις φωτογραφίες σας', 'Scannen, um Ihre Fotos zu teilen'];
 
 // Registry per-gift message
+$rows[] = ['A contribution in cash', 'Un contributo in denaro', 'Χρηματικό δώρο', 'Geldgeschenk'];
+$rows[] = ['If you prefer to give money, you can send a contribution to this IBAN.', 'Se preferite un regalo in denaro, potete versare un contributo su questo IBAN.', 'Αν προτιμάτε χρηματικό δώρο, μπορείτε να καταθέσετε σε αυτό το IBAN.', 'Wenn Sie lieber Geld schenken möchten, können Sie auf dieses IBAN überweisen.'];
+$rows[] = ['IBAN', 'IBAN', 'IBAN', 'IBAN'];
+$rows[] = ['Copy IBAN', 'Copia IBAN', 'Αντιγραφή IBAN', 'IBAN kopieren'];
+$rows[] = ['IBAN copied', 'IBAN copiato', 'Το IBAN αντιγράφηκε', 'IBAN kopiert'];
+$rows[] = ['Account holder', 'Intestatario', 'Δικαιούχος', 'Kontoinhaber'];
 $rows[] = ['Leave a note for the couple (optional)', 'Lascia un messaggio per gli sposi (facoltativo)', 'Αφήστε ένα μήνυμα για το ζευγάρι (προαιρετικό)', 'Hinterlasse dem Paar eine Nachricht (optional)'];
 $rows[] = ['Something kind, a memory, or why you picked this gift…', 'Qualcosa di bello, un ricordo o perché hai scelto questo regalo…', 'Κάτι ωραίο, μια ανάμνηση ή γιατί επιλέξατε αυτό το δώρο…', 'Etwas Liebes, eine Erinnerung oder warum du dieses Geschenk gewählt hast…'];
 $rows[] = ['Message:', 'Messaggio:', 'Μήνυμα:', 'Nachricht:'];

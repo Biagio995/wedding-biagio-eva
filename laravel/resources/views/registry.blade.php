@@ -8,6 +8,33 @@
         <h1 class="registry-title">{{ __('Gift list') }}</h1>
         <p class="registry-lead">{{ __('Choose an available gift. Once reserved, it disappears from this list for other guests.') }}</p>
 
+        @if ($iban)
+            <section class="registry-iban" aria-labelledby="registry-iban-heading">
+                <h2 id="registry-iban-heading" class="registry-iban__title">{{ __('A contribution in cash') }}</h2>
+                <p class="registry-iban__lead">{{ __('If you prefer to give money, you can send a contribution to this IBAN.') }}</p>
+                <div class="registry-iban__row">
+                    <p class="registry-iban__code">
+                        <span class="registry-iban__label">{{ __('IBAN') }}</span>
+                        <code class="registry-iban__value">{{ $ibanDisplay }}</code>
+                    </p>
+                    <button
+                        type="button"
+                        class="registry-iban__copy"
+                        data-iban-copy="{{ $iban }}"
+                    >
+                        <span data-iban-idle>{{ __('Copy IBAN') }}</span>
+                        <span data-iban-done hidden>{{ __('IBAN copied') }}</span>
+                    </button>
+                </div>
+                @if ($ibanHolder)
+                    <p class="registry-iban__holder">
+                        <span class="registry-iban__label">{{ __('Account holder') }}</span>
+                        <span>{{ $ibanHolder }}</span>
+                    </p>
+                @endif
+            </section>
+        @endif
+
         @if (session('registry_success'))
             <p class="registry-flash registry-flash--ok" role="status">{{ session('registry_success') }}</p>
         @endif

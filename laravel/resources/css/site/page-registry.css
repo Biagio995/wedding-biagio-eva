@@ -18,6 +18,97 @@
     line-height: 1.5;
 }
 
+.registry-iban {
+    margin: 0 0 1.35rem;
+    padding: 1.05rem 1.1rem 1.15rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--gold-line);
+    background:
+        linear-gradient(165deg, var(--champagne-mist) 0%, var(--surface) 55%, #fffefb 100%);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.65) inset,
+        0 10px 28px rgba(74, 52, 42, 0.06);
+}
+
+.registry-iban__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    letter-spacing: 0.02em;
+}
+
+.registry-iban__lead {
+    margin: 0 0 0.85rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.registry-iban__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.75rem;
+    align-items: flex-end;
+}
+
+.registry-iban__code {
+    flex: 1 1 14rem;
+    min-width: 0;
+    margin: 0;
+}
+
+.registry-iban__label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+}
+
+.registry-iban__value {
+    display: block;
+    font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+    font-size: clamp(0.82rem, 3.4vw, 0.98rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.45;
+    color: var(--text);
+    word-break: break-word;
+}
+
+.registry-iban__copy {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(198, 165, 117, 0.55);
+    background: linear-gradient(165deg, var(--accent-light) 0%, var(--accent) 55%, var(--accent-deep) 100%);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.registry-iban__copy:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.registry-iban__copy.is-copied {
+    background: rgba(80, 160, 120, 0.22);
+    border-color: rgba(80, 160, 120, 0.45);
+    color: var(--text);
+}
+
+.registry-iban__holder {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
 .registry-flash {
     padding: 0.75rem 1rem;
     border-radius: var(--radius);

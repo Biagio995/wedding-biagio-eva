@@ -112,6 +112,16 @@ return [
     ],
 
     /*
+    | Public gift-list page: optional bank transfer details shown to guests.
+    | IBAN is displayed grouped in fours; the copy button uses the compact form.
+    */
+    'registry' => [
+        'iban' => env('WEDDING_REGISTRY_IBAN', 'GR3301722550005255120929824'),
+        /** Optional account holder shown under the IBAN (leave empty to hide). */
+        'iban_holder' => env('WEDDING_REGISTRY_IBAN_HOLDER', ''),
+    ],
+
+    /*
     | US-08: optional confirmation email after RSVP (requires guest email and working mail config).
     */
     'rsvp' => [

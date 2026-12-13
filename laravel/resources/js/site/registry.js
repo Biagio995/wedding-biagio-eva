@@ -46,5 +46,72 @@ function initRegistryGiftCheckboxes() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', initRegistryGiftCheckboxes);
-document.addEventListener('turbo:load', initRegistryGiftCheckboxes);
+function initIbanCopyButtons() {
+    document.querySelectorAll('[data-iban-copy]:not([data-iban-init])').forEach((button) => {
+        button.setAttribute('data-iban-init', '1');
+        const value = button.getAttribute('data-iban-copy') || '';
+        const idle = button.querySelector('[data-iban-idle]');
+        const done = button.querySelector('[data-iban-done]');
+
+        const markCopied = () => {
+            button.classList.add('is-copied');
+            if (idle) {
+                idle.hidden = true;
+            }
+            if (done) {
+                done.hidden = false;
+            }
+            window.setTimeout(() => {
+                button.classList.remove('is-copied');
+                if (idle) {
+                    idle.hidden = false;
+                }
+                if (done) {
+                    done.hidden = true;
+                }
+            }, 2000);
+        };
+
+        const copyFallback = () => {
+            const textarea = document.createElement('textarea');
+            textarea.value = value;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            textarea.remove();
+        };
+
+        button.addEventListener('click', async () => {
+            if (!value) {
+                return;
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(value);
+                } else {
+                    copyFallback();
+                }
+                markCopied();
+            } catch {
+                try {
+                    copyFallback();
+                    markCopied();
+                } catch {
+                    // Leave the IBAN visible so guests can still copy it by hand.
+                }
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initRegistryGiftCheckboxes();
+    initIbanCopyButtons();
+});
+document.addEventListener('turbo:load', () => {
+    initRegistryGiftCheckboxes();
+    initIbanCopyButtons();
+});

@@ -33,7 +33,8 @@ class RegistryController extends Controller
             ->values();
 
         $hasActiveRegistryItems = $allActiveItems->isNotEmpty();
-        $showEmptyCatalog = ! $hasActiveRegistryItems;
+        $iban = $this->normalizedRegistryIban();
+        $showEmptyCatalog = ! $hasActiveRegistryItems && $iban === null;
         $noGiftsAvailableForYou = $hasActiveRegistryItems && $availableItems->isEmpty();
 
         return view('registry', [
@@ -42,6 +43,9 @@ class RegistryController extends Controller
             'showEmptyCatalog' => $showEmptyCatalog,
             'noGiftsAvailableForYou' => $noGiftsAvailableForYou,
             'event' => config('wedding.event'),
+            'iban' => $iban,
+            'ibanDisplay' => $iban !== null ? trim(chunk_split($iban, 4, ' ')) : null,
+            'ibanHolder' => $this->registryIbanHolder(),
         ]);
     }
 
@@ -192,5 +196,29 @@ class RegistryController extends Controller
         }
 
         return array_values(array_unique(array_filter($ids, fn (int $id): bool => $id > 0)));
+    }
+
+    private function normalizedRegistryIban(): ?string
+    {
+        $raw = config('wedding.registry.iban');
+        if (! is_string($raw)) {
+            return null;
+        }
+
+        $iban = strtoupper(preg_replace('/\s+/', '', trim($raw)) ?? '');
+
+        return $iban !== '' ? $iban : null;
+    }
+
+    private function registryIbanHolder(): ?string
+    {
+        $raw = config('wedding.registry.iban_holder');
+        if (! is_string($raw)) {
+            return null;
+        }
+
+        $holder = trim($raw);
+
+        return $holder !== '' ? $holder : null;
     }
 }

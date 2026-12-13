@@ -20,6 +20,31 @@ class RegistryTest extends TestCase
             ->assertSee(__('Gift list'), false);
     }
 
+    public function test_registry_page_shows_iban_for_cash_gift(): void
+    {
+        Config::set('wedding.registry.iban', 'GR3301722550005255120929824');
+        Config::set('wedding.registry.iban_holder', 'Biagio & Eva');
+
+        $this->get(route('registry.show'))
+            ->assertOk()
+            ->assertSee('GR33 0172 2550 0052 5512 0929 824', false)
+            ->assertSee('data-iban-copy="GR3301722550005255120929824"', false)
+            ->assertSee(__('A contribution in cash'), false)
+            ->assertSee('Biagio &amp; Eva', false)
+            ->assertDontSee(__('No items in the gift list yet.'), false);
+    }
+
+    public function test_registry_page_hides_iban_when_not_configured(): void
+    {
+        Config::set('wedding.registry.iban', '');
+
+        $this->get(route('registry.show'))
+            ->assertOk()
+            ->assertDontSee('GR3301722550005255120929824', false)
+            ->assertDontSee(__('A contribution in cash'), false)
+            ->assertSee(__('No items in the gift list yet.'), false);
+    }
+
     public function test_claim_requires_name(): void
     {
         $item = RegistryItem::query()->create([
